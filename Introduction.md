@@ -1,0 +1,39 @@
+# Introducing dockerized
+
+_dockerized_ is a command line tool that lets you seamlessly execute commands in a container. You can just prepend any command with `dockerized exec` to have it run inside your container. It's especially helpful for keeping your build dependencies in a Dockerfile. Think of it as `env` but for Docker.
+
+## Why you should keep your build dependencies in a Dockerfile
+
+Easy onboarding - when a new team member joins you want them to be able to contribute as fast as possible. You _don't_ want them to spend hours/days on trying to follow an outdated README file, installing build tools and setting up their machine. Ideally, they should be able to jump in with a minimal amount of preperation.
+
+Consistency - Works on My Machine (tm) but breaks on the CI/CD pipeline? Your local development environment cannot be identical to the CI/CD environment, but it should be as close as possible. If both environments use the same Dockerfile to run the build, you minimize the gap between the two.
+
+Conflicting dependencies - one project requires Java 8 and the other Java 10? One project requires Node 10 and the other Node 12? Python? True, there is `JAVA_HOME` and `nvm` and whatever for Python, but try forgetting to set `JAVA_HOME` when switching a directory only to find fifteen minutes later that you are not crazy, just forgetful. And while `avn` can automatically switch Node versions when you `cd` to another directory, it is yet another tool the developer needs to install. Worse, if they don't - the risk using the wrong Node version without even knowing.
+
+## What I've seen people usually do (and have done myself)
+
+I've seen projects that relay on verbal communication and "folk tales" to have a common understanding of what the build environment is. That should be obvious why it's bad.
+
+I've seen projects that use a README to document what the bulid environment is. That usually ends up with an out dated README file that nobody really follows.
+
+I've seen projects that have a huge Dockerfile that contains all the build dependencies for all the projects of the team because, "they all run in Jenkins eventually".
+
+I've seen projects that have a proper Dockerfile with the build dependencies, but in a different repository. That's better, but it is hard to coordinate changes between the two repos (albeit, to be fair, these do not often happen).
+
+And I've seen projects that have a proper Dockerfile with the build dependencies, in the same repo! However, these usually also require some "wrapper" script to pass all the flags to Docker - the volumes to map, the environment variables, the network mode, the working directory, etc. Why is that bad? For once, you need to re-write this wrapper for every repository. Secondly, these wrapper scripts tend to hide the CLIs of the tools they are running - instead of running `mvn -DskipTests package` you need to run `make package`. And when things break, and you need an interactive shell to figure out what went wrong, I usually resorted to `docker run --entrypoint /bin/sh ....` (or `make shell` if I was not lazy).
+
+## What do you get with dockerized?
+
+With _dockerized_ you can just do `dockerized exec mvn -DskipTests package`, or `dockerized exec COMMAND` with whatever `COMMAND` you need. Need an interactive shell inside the container? Just run `dockerized shell`. _dockerized_ takes care of building the contaier when necessary, mapping volumes, setting the working directory, and more. It does not, however, hide the interface of the tool you are trying to run.
+
+
+
+
+
+
+
+
+
+
+
+
