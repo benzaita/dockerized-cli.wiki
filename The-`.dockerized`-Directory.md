@@ -6,4 +6,4 @@ This directory is maintained by [dockerized](https://github.com/benzaita/dockeri
 Yes!
 
 ## Can I edit these files?
-Yes! See also the `dockerized edit --help` command.
+Yes!
