@@ -18,7 +18,11 @@ BAR=2
 
 # Using Docker-Compose
 
-If you keep passing the same variables over and over, or if you don't want to have them present in the command line (for example because it is logged), you can define them in the `.dockerized/docker-compose.dockerized.yml` file:
+You can define environment variables in the `.dockerized/docker-compose.dockerized.yml` file.
+
+This is useful if you keep passing the same variables over and over, or if you don't want to have them present in the command line (for example because it is logged).
+
+Here is an example:
 
 ```diff
  version: '2'
