@@ -32,6 +32,19 @@ Add this to your `.dockerized/docker-compose.dockerized.yml`:
 +  maven-cache: {}
 ```
 
+## Gradle
+
+Add this to your `.dockerized/docker-compose.dockerized.yml`:
+
+```diff
+ services:
+   dockerized:
+     volumes:
++      - gradle-cache:/root/.gradle
+ volumes:
++  gradle-cache: {}
+```
+
 ## Pip
 
 Add this to your `.dockerized/docker-compose.dockerized.yml`:
